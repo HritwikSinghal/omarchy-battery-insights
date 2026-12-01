@@ -15,7 +15,8 @@ nightlight, notifications, remote-session), with no exception for `clonedFrom:
 omarchy.power`, so `batteryService` is null here. A LOCAL CHANGE (`refreshUsage`) reads the
 service's `~/.local/state/omarchy/battery/usage.json` instead, parsed by `StockUsage.js`
 (unit-tested; anything off-format is dropped). The service saves it on the hour, plug/unplug,
-screen on/off and shell exit, so the current hour can lag. Unit 46/46, e2e 0 failed.
+screen on/off and shell exit, so the current hour can lag. Unit 46/46, e2e 0 failed;
+verified live after a shell restart (chart filled, `batteryService` null as expected).
 
 Open: ask upstream to allowlist `omarchy.battery` for power-panel clones (then the live
 service wins automatically). `preview.png` still shows the r8406 layout.

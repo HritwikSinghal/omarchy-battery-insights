@@ -13,6 +13,9 @@
   (`omarchy plugin update` after a push; fast-forward from here for unpushed commits, see
   `progress.md`).
 - Before calling a change done: `test/run.sh`, then the e2e smoke test (`docs/TESTING.md`).
+  To check a deployed change live, run `omarchy restart shell` first: the shell's hot reload
+  ("Local plugin changed") rebuilds the widget from Qt's component cache, so the old code
+  keeps running.
 
 ## Open
 - [ ] Minor: `state()` (Widget.qml) carries e2e-only fields (keyFocus, screen,
