@@ -48,6 +48,11 @@ stats (with the last sleep's drain); Omarchy's own 24-hour battery history;
 batteries that support it); the power profile switcher. The panel scrolls when
 a screen is too short for all of it.
 
+Omarchy shares its battery service only with its own plugins, so the 24-hour
+chart reads the service's log, `~/.local/state/omarchy/battery/usage.json`,
+instead. Omarchy saves it on the hour, on plug or unplug and when the screen
+turns on or off, so the current hour can trail by up to an hour.
+
 | Graph | Shows | Range | Stats under it |
 | --- | --- | --- | --- |
 | Battery level | charge % over time; charging in the theme's green, asleep or off dotted | 24 h / 7 d / 30 d | on battery, used, average drain, how long a full charge lasts, sleep drain, last charged |

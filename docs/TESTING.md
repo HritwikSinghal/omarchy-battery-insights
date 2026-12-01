@@ -17,6 +17,7 @@ bar, notifications or files.
 |---|---|
 | `test/model.test.mjs` | upstream `Model.js`: buckets, awake/sleep split, level series, health, formatting |
 | `test/ui-state.test.mjs` | `UiState.js`: parsing `ui.json` with field-by-field fallback, serialising, valid values |
+| `test/stock-usage.test.mjs` | `StockUsage.js`: reading Omarchy's `usage.json` (malformed file, non-hour keys, junk entries and fields dropped) and the stock 24-hour chart drawing from it |
 | `test/stock-check.test.mjs` | `bin/battery-insights stock-check`: same / changed / absent, notify once per stock version, a malformed sums file |
 | `test/sample.test.mjs` | `bin/battery-insights sample` with fake `upower` / `gdbus` on `PATH`: junk lines never wipe the log, the prune, no line reaches bash arithmetic, a reading UPower could not give is skipped |
 

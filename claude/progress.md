@@ -9,8 +9,16 @@ matched `stock/`). One conflict (HISTORY and battery saver at the same spot; bot
 HISTORY first). Stock dropped `import Quickshell`, which HISTORY still needs: re-added as
 a LOCAL CHANGE. Unit 40/40, stock-check matches, e2e 0 failed.
 
-Open question: stock's 24-hour chart overlaps HISTORY's 24 h range; both are kept for now.
-`preview.png` still shows the r8406 layout.
+Stock's 24-hour chart reads `batteryService.usage`, but the shell gives third-party plugins
+only the services allowlisted in `shell.qml` `pluginFirstPartyServiceFor` (idle, media,
+nightlight, notifications, remote-session), with no exception for `clonedFrom:
+omarchy.power`, so `batteryService` is null here. A LOCAL CHANGE (`refreshUsage`) reads the
+service's `~/.local/state/omarchy/battery/usage.json` instead, parsed by `StockUsage.js`
+(unit-tested; anything off-format is dropped). The service saves it on the hour, plug/unplug,
+screen on/off and shell exit, so the current hour can lag. Unit 46/46, e2e 0 failed.
+
+Open: ask upstream to allowlist `omarchy.battery` for power-panel clones (then the live
+service wins automatically). `preview.png` still shows the r8406 layout.
 
 ## Original state (2026-11-10)
 

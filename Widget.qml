@@ -17,9 +17,11 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 // LOCAL CHANGE: the stock model is vendored as PowerModel.js (Model.js is the
-// history model); UiState.js reads and writes the HISTORY section's choice.
+// history model); UiState.js reads and writes the HISTORY section's choice;
+// StockUsage.js reads the stock 24-hour chart's tallies from disk.
 import "PowerModel.js" as Model
 import "UiState.js" as UiState
+import "StockUsage.js" as StockUsage
 // END LOCAL CHANGE
 
 Panel {
@@ -39,6 +41,35 @@ Panel {
   property bool cursorActive: false
   readonly property var batteryService: bar && bar.shell && typeof bar.shell.firstPartyServiceFor === "function"
     ? bar.shell.firstPartyServiceFor("omarchy.battery") : null
+  // LOCAL CHANGE: the stock 24-hour chart without the battery service. The
+  // shell gives that service only to Omarchy's own plugins (shell.qml
+  // pluginFirstPartyServiceFor), so batteryService is null here and the chart
+  // would stay empty. Read the tallies the service saves instead: on the hour,
+  // on plug or unplug, and when the screen turns on or off, so the current
+  // hour can trail by up to an hour. Reloaded on every refresh rather than
+  // watched, so no file-watch quirk can leave it stale. The live service wins
+  // if the shell ever hands it over.
+  function refreshUsage() {
+    if (batteryService) {
+      usage = Model.usageChart(batteryService.usage, Math.floor(Date.now() / 1000))
+      return
+    }
+    stockUsageFile.reload()
+  }
+
+  function applyStockUsage(text) {
+    if (batteryService) return
+    usage = Model.usageChart(StockUsage.parse(text), Math.floor(Date.now() / 1000))
+  }
+
+  FileView {
+    id: stockUsageFile
+    path: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/omarchy/battery/usage.json"
+    printErrors: false
+    onLoaded: root.applyStockUsage(text())
+    onLoadFailed: root.applyStockUsage("")
+  }
+  // END LOCAL CHANGE
   // LOCAL CHANGE: HISTORY section state. The choice lives in the plugin's
   // state directory (ui.json), not shell.json, and every bar's copy of this
   // widget watches the same file, so a pick on one monitor shows on all.
@@ -357,7 +388,10 @@ Panel {
     if (!batteryPresent) return
 
     refreshBatteryInfo()
-    usage = Model.usageChart(batteryService ? batteryService.usage : null, Math.floor(Date.now() / 1000))
+    // LOCAL CHANGE: stock reads batteryService.usage here, which this plugin
+    // never gets; see refreshUsage.
+    refreshUsage()
+    // END LOCAL CHANGE
     if (profiles.length === 0 && !profilesProc.running) profilesProc.running = true
   }
 
