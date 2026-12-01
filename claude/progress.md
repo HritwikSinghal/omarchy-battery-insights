@@ -1,6 +1,18 @@
 # omarchy-battery-insights (fork) -- Progress
 
-## Current state (2026-11-10)
+## Current state (2026-12-02)
+
+Re-synced with Omarchy 4.6.0.r8745.ga325477 (stock adds sleep drain, its own 24-hour
+history chart, and the battery saver: charge limit + top-up once). Merged three-way with
+`git merge-file` against the r8406 `Panel.qml` fetched from upstream at `522d47a` (hash
+matched `stock/`). One conflict (HISTORY and battery saver at the same spot; both kept,
+HISTORY first). Stock dropped `import Quickshell`, which HISTORY still needs: re-added as
+a LOCAL CHANGE. Unit 40/40, stock-check matches, e2e 0 failed.
+
+Open question: stock's 24-hour chart overlaps HISTORY's 24 h range; both are kept for now.
+`preview.png` still shows the r8406 layout.
+
+## Original state (2026-11-10)
 
 Fork of `aabulkhairov/omarchy-battery-insights` at `8d27d29`, relicensed GPL-3.0-or-later
 (upstream and Omarchy MIT notices in `LICENSE.MIT`). It replaces Omarchy's `omarchy.power`

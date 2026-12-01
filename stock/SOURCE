@@ -1,3 +1,3 @@
 # Omarchy files this plugin copies. Hashes: omarchy-power.sha256 (checked by bin/battery-insights stock-check).
-Panel.qml  /usr/share/omarchy/shell/plugins/panels/power/Panel.qml  omarchy 4.0.0.r8406.g522d47a  copied 2026-11-26  -> base of Widget.qml (LOCAL CHANGE hunks)
-Model.js   /usr/share/omarchy/shell/plugins/panels/power/Model.js   omarchy 4.0.0.r8406.g522d47a  copied 2026-11-26  -> PowerModel.js (verbatim)
+Panel.qml  /usr/share/omarchy/shell/plugins/panels/power/Panel.qml  omarchy 4.6.0.r8745.ga325477  copied 2026-12-02  -> base of Widget.qml (LOCAL CHANGE hunks)
+Model.js   /usr/share/omarchy/shell/plugins/panels/power/Model.js   omarchy 4.6.0.r8745.ga325477  copied 2026-12-02  -> PowerModel.js (verbatim)

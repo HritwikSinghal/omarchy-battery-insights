@@ -42,9 +42,11 @@ rm -rf "${XDG_STATE_HOME:-$HOME/.local/state}/battery-insights"
 
 ## The panel
 
-Top to bottom: the stock battery header, charge bar and stats; **HISTORY**;
-the stock power profile switcher. The panel scrolls when a screen is too short
-for all of it.
+Top to bottom, all stock except HISTORY: the battery header, charge bar and
+stats (with the last sleep's drain); Omarchy's own 24-hour battery history;
+**HISTORY**; the battery saver (charge limit and a one-time top-up, on
+batteries that support it); the power profile switcher. The panel scrolls when
+a screen is too short for all of it.
 
 | Graph | Shows | Range | Stats under it |
 | --- | --- | --- | --- |
@@ -63,7 +65,7 @@ same on every monitor.
 | Left click on the icon | open or close the panel |
 | Right or middle click on the icon | nothing (the stock right-click percentage toggle is gone; use the menu or `togglePercentage`) |
 | Dropdown, range buttons | pick the graph and range (mouse only) |
-| Arrows or `h` `j` `k` `l`, `Enter` / `Space` | move and pick a power profile (stock) |
+| Arrows or `h` `j` `k` `l`, `Enter` / `Space` | move between and flip the battery saver switches, pick a power profile (stock) |
 | `Tab` / `Esc` | next bar panel / close (stock) |
 
 Upstream's keys (`1` `2` `3`, `r`, left/right for the range, `j` `k` to scroll)
